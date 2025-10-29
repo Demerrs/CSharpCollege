@@ -1,0 +1,485 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4C1CC80B-464A-45F5-950B-707557AB6EAA}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>GaraAuto</RootNamespace>
+    <AssemblyName>GaraAuto</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto, Version=1.9.0.0, Culture=neutral, PublicKeyToken=0e99375e54769942, processorArchitecture=MSIL">
+      <HintPath>..\packages\Portable.BouncyCastle.1.9.0\lib\net40\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=1.3.3.11, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <HintPath>..\packages\SharpZipLib.1.3.3\lib\net45\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.Edm, Version=5.8.5.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.Edm.5.8.5\lib\net40\Microsoft.Data.Edm.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.OData, Version=5.8.5.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.OData.5.8.5\lib\net40\Microsoft.Data.OData.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.Services.Client, Version=5.8.5.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.Services.Client.5.8.5\lib\net40\Microsoft.Data.Services.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.140.1000.523\lib\net40\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.140.1000.523\lib\net40\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Design, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.140.1000.523\lib\net40\Microsoft.ReportViewer.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.140.1000.523\lib\net40\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.140.1000.523\lib\net40\Microsoft.ReportViewer.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Types, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.SqlServer.Types.14.0.1016.290\lib\net40\Microsoft.SqlServer.Types.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI, Version=2.5.6.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.6\lib\net45\NPOI.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OOXML, Version=2.5.6.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.6\lib\net45\NPOI.OOXML.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXml4Net, Version=2.5.6.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.6\lib\net45\NPOI.OpenXml4Net.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXmlFormats, Version=2.5.6.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.6\lib\net45\NPOI.OpenXmlFormats.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Spatial, Version=5.8.5.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Spatial.5.8.5\lib\net40\System.Spatial.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AdaugareCursa.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AdaugareCursa.Designer.cs">
+      <DependentUpon>AdaugareCursa.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AdaugarePasageri.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AdaugarePasageri.Designer.cs">
+      <DependentUpon>AdaugarePasageri.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AdaugareRezervari.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AdaugareRezervari.Designer.cs">
+      <DependentUpon>AdaugareRezervari.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AdaugareTransport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AdaugareTransport.Designer.cs">
+      <DependentUpon>AdaugareTransport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AdaugareTraseu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AdaugareTraseu.Designer.cs">
+      <DependentUpon>AdaugareTraseu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AdminControl.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AdminControl.Designer.cs">
+      <DependentUpon>AdminControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AesOperation.cs" />
+    <Compile Include="ApartineTraseu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ApartineTraseu.Designer.cs">
+      <DependentUpon>ApartineTraseu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CursaLoc.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CursaLoc.Designer.cs">
+      <DependentUpon>CursaLoc.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DestinatieCursa.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DestinatieCursa.Designer.cs">
+      <DependentUpon>DestinatieCursa.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EnterData.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EnterData.Designer.cs">
+      <DependentUpon>EnterData.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Export_Excel.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Export_Excel.Designer.cs">
+      <DependentUpon>Export_Excel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GaraAutoDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>GaraAutoDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="GaraAutoDataSet3.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>GaraAutoDataSet3.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Menu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Menu.Designer.cs">
+      <DependentUpon>Menu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ListaDupaData.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ListaDupaData.Designer.cs">
+      <DependentUpon>ListaDupaData.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ListDest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ListDest.Designer.cs">
+      <DependentUpon>ListDest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ListPasageriData.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ListPasageriData.Designer.cs">
+      <DependentUpon>ListPasageriData.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Logare.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Logare.Designer.cs">
+      <DependentUpon>Logare.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Personal.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Personal.Designer.cs">
+      <DependentUpon>Personal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Register.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Register.Designer.cs">
+      <DependentUpon>Register.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Rezervare.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Rezervare.Designer.cs">
+      <DependentUpon>Rezervare.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Sarcini Practica.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Sarcini Practica.Designer.cs">
+      <DependentUpon>Sarcini Practica.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SqlServerTypes\Loader.cs" />
+    <Compile Include="SrcCursa.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SrcCursa.Designer.cs">
+      <DependentUpon>SrcCursa.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SrcPasageri.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SrcPasageri.Designer.cs">
+      <DependentUpon>SrcPasageri.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SrcRezervari.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SrcRezervari.Designer.cs">
+      <DependentUpon>SrcRezervari.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SrcTransport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SrcTransport.Designer.cs">
+      <DependentUpon>SrcTransport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SrcTraseu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SrcTraseu.Designer.cs">
+      <DependentUpon>SrcTraseu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="StergereCursa.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="StergereCursa.Designer.cs">
+      <DependentUpon>StergereCursa.cs</DependentUpon>
+    </Compile>
+    <Compile Include="StergerePasasgeri.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="StergerePasasgeri.Designer.cs">
+      <DependentUpon>StergerePasasgeri.cs</DependentUpon>
+    </Compile>
+    <Compile Include="StergereRezervari.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="StergereRezervari.Designer.cs">
+      <DependentUpon>StergereRezervari.cs</DependentUpon>
+    </Compile>
+    <Compile Include="StergereTransport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="StergereTransport.Designer.cs">
+      <DependentUpon>StergereTransport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="StergereTraseu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="StergereTraseu.Designer.cs">
+      <DependentUpon>StergereTraseu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TipTransport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TipTransport.Designer.cs">
+      <DependentUpon>TipTransport.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="AdaugareCursa.resx">
+      <DependentUpon>AdaugareCursa.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdaugarePasageri.resx">
+      <DependentUpon>AdaugarePasageri.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdaugareRezervari.resx">
+      <DependentUpon>AdaugareRezervari.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdaugareTransport.resx">
+      <DependentUpon>AdaugareTransport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdaugareTraseu.resx">
+      <DependentUpon>AdaugareTraseu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdminControl.resx">
+      <DependentUpon>AdminControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ApartineTraseu.resx">
+      <DependentUpon>ApartineTraseu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Cursa.rdlc" />
+    <EmbeddedResource Include="CursaLoc.resx">
+      <DependentUpon>CursaLoc.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DestinatieCursa.resx">
+      <DependentUpon>DestinatieCursa.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EnterData.resx">
+      <DependentUpon>EnterData.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Export_Excel.resx">
+      <DependentUpon>Export_Excel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Menu.resx">
+      <DependentUpon>Menu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ListaDupaData.resx">
+      <DependentUpon>ListaDupaData.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ListDest.resx">
+      <DependentUpon>ListDest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ListPasageriData.resx">
+      <DependentUpon>ListPasageriData.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Logare.resx">
+      <DependentUpon>Logare.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pasageri.rdlc" />
+    <EmbeddedResource Include="Personal.rdlc" />
+    <EmbeddedResource Include="Personal.resx">
+      <DependentUpon>Personal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PopularCursa.rdlc" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="Register.resx">
+      <DependentUpon>Register.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Rezervare.resx">
+      <DependentUpon>Rezervare.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Rezervari.rdlc" />
+    <EmbeddedResource Include="Sarcini Practica.resx">
+      <DependentUpon>Sarcini Practica.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SrcCursa.resx">
+      <DependentUpon>SrcCursa.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SrcPasageri.resx">
+      <DependentUpon>SrcPasageri.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SrcRezervari.resx">
+      <DependentUpon>SrcRezervari.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SrcTransport.resx">
+      <DependentUpon>SrcTransport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SrcTraseu.resx">
+      <DependentUpon>SrcTraseu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="StergereCursa.resx">
+      <DependentUpon>StergereCursa.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="StergerePasasgeri.resx">
+      <DependentUpon>StergerePasasgeri.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="StergereRezervari.resx">
+      <DependentUpon>StergereRezervari.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="StergereTransport.resx">
+      <DependentUpon>StergereTransport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="StergereTraseu.resx">
+      <DependentUpon>StergereTraseu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TipTransport.resx">
+      <DependentUpon>TipTransport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Transport.rdlc" />
+    <EmbeddedResource Include="Traseu.rdlc" />
+    <EmbeddedResource Include="Users.rdlc" />
+    <None Include="GaraAutoDataSet.xsc">
+      <DependentUpon>GaraAutoDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="GaraAutoDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>GaraAutoDataSet.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="GaraAutoDataSet.xss">
+      <DependentUpon>GaraAutoDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="GaraAutoDataSet3.xsc">
+      <DependentUpon>GaraAutoDataSet3.xsd</DependentUpon>
+    </None>
+    <None Include="GaraAutoDataSet3.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>GaraAutoDataSet3.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="GaraAutoDataSet3.xss">
+      <DependentUpon>GaraAutoDataSet3.xsd</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\download.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\vehicle.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\6Trogp9Gc.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\yTkA6yoGc.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\pngwing.com.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icons8-back-arrow-64.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\buttons_PNG185.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\png-clipart-sports-car-cartoon-car-cartoon-character-car-accident.png" />
+    <None Include="Resources\pngegg.png" />
+    <Content Include="SqlServerTypes\readme.htm" />
+    <Content Include="SqlServerTypes\x64\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x64\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
